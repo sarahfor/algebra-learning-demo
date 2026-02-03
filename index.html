@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algebra Learning Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #ffffff;
+            color: #030203;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #030203;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        .problem-card {
+            background: white;
+            border: 1px solid rgba(79, 172, 254, 0.15);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(79, 172, 254, 0.3);
+        }
+
+        .equation {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #030203;
+            font-weight: 600;
+        }
+
+        .input-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .answer-box {
+            width: 100px;
+            height: 60px;
+            font-size: 1.5rem;
+            text-align: center;
+            border: 2px solid #4facfe;
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .answer-box:focus {
+            border-color: #5eb3d6;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.2);
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-family: inherit;
+        }
+
+        .btn-answer {
+            background: #030203;
+            color: white;
+        }
+
+        .btn-answer:hover {
+            background: #4facfe;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.3);
+        }
+
+        .btn-hint {
+            background: white;
+            color: #030203;
+            border: 2px solid #4facfe;
+        }
+
+        .btn-hint:hover {
+            background: rgba(79, 172, 254, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-next {
+            background: #4facfe;
+            color: white;
+        }
+
+        .btn-next:hover {
+            background: #5eb3d6;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+
+        .feedback {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            min-height: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .feedback.correct {
+            color: #4facfe;
+        }
+
+        .feedback.incorrect {
+            color: #ff6b6b;
+        }
+
+        .hint-box {
+            background: rgba(79, 172, 254, 0.1);
+            border-left: 4px solid #4facfe;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .hint-box.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .progress {
+            text-align: center;
+            color: #666;
+            margin-top: 30px;
+            font-size: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(79, 172, 254, 0.2);
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4facfe 0%, #7dd3fc 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Learn Algebra</h1>
+        <p class="subtitle">Solve equations step by step</p>
+
+        <div class="problem-card">
+            <div class="equation" id="equation">3x + 1 = 10</div>
+            
+            <div class="label" style="text-align: center;">Enter your answer for x:</div>
+            <div class="input-area">
+                <span style="font-size: 1.5rem; font-weight: 600;">x =</span>
+                <input type="number" class="answer-box" id="answerInput" placeholder="">
+            </div>
+
+            <div class="button-group">
+                <button class="btn-answer" onclick="checkAnswer()">Answer</button>
+                <button class="btn-hint" onclick="showHint()">Hint</button>
+                <button class="btn-next" onclick="nextProblem()">Next</button>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <div class="hint-box" id="hintBox">
+                <strong>Hint:</strong> <span id="hintText"></span>
+            </div>
+        </div>
+
+        <div class="progress">
+            <div>Problem <span id="currentProblem">1</span> of <span id="totalProblems">5</span></div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const problems = [
+            { equation: "3x + 1 = 10", answer: 3, hint: "Subtract 1 from both sides first, then divide by 3" },
+            { equation: "2x - 4 = 8", answer: 6, hint: "Add 4 to both sides, then divide by 2" },
+            { equation: "5x = 25", answer: 5, hint: "Divide both sides by 5" },
+            { equation: "x + 7 = 15", answer: 8, hint: "Subtract 7 from both sides" },
+            { equation: "4x - 3 = 17", answer: 5, hint: "Add 3 to both sides, then divide by 4" }
+        ];
+
+        let currentProblemIndex = 0;
+
+        function updateProblem() {
+            const problem = problems[currentProblemIndex];
+            document.getElementById('equation').textContent = problem.equation;
+            document.getElementById('answerInput').value = '';
+            document.getElementById('feedback').textContent = '';
+            document.getElementById('feedback').className = 'feedback';
+            document.getElementById('hintBox').classList.remove('show');
+            document.getElementById('hintText').textContent = problem.hint;
+            document.getElementById('currentProblem').textContent = currentProblemIndex + 1;
+            document.getElementById('totalProblems').textContent = problems.length;
+            updateProgress();
+        }
+
+        function checkAnswer() {
+            const userAnswer = parseFloat(document.getElementById('answerInput').value);
+            const correctAnswer = problems[currentProblemIndex].answer;
+            const feedback = document.getElementById('feedback');
+
+            if (isNaN(userAnswer)) {
+                feedback.textContent = 'Please enter a number';
+                feedback.className = 'feedback incorrect';
+                return;
+            }
+
+            if (userAnswer === correctAnswer) {
+                feedback.textContent = '✓ Correct! Great job!';
+                feedback.className = 'feedback correct';
+            } else {
+                feedback.textContent = '✗ Not quite. Try again!';
+                feedback.className = 'feedback incorrect';
+            }
+        }
+
+        function showHint() {
+            const hintBox = document.getElementById('hintBox');
+            hintBox.classList.toggle('show');
+        }
+
+        function nextProblem() {
+            currentProblemIndex = (currentProblemIndex + 1) % problems.length;
+            updateProblem();
+        }
+
+        function updateProgress() {
+            const progress = ((currentProblemIndex + 1) / problems.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        // Allow Enter key to submit answer
+        document.getElementById('answerInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkAnswer();
+            }
+        });
+
+        // Initialize
+        updateProblem();
+    </script>
+</body>
+</html>
